@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REWIND X | Generación X</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            ◀◀ REWIND <span>X</span>
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="#musica">Mixtape</a>
+            <a href="#cine">Videoclub</a>
+            <a href="#eventos">Experiencias</a>
+            <a href="#recuerdos">Recuerdos</a>
+            <a href="trivia.html">Trivia X</a>
+            <a href="#beneficios">Beneficios</a>
+        </nav>
+
+        <form id="search-form" class="search-form">
+
+            <span>🔍</span>
+
+            <input
+                type="search"
+                id="site-search"
+                placeholder="Buscar recuerdos..."
+                autocomplete="off"
+                aria-label="Buscar experiencias"
+            >
+
+            <button type="submit">Buscar</button>
+
+            <button type="button" id="clear-search">
+                ×
+            </button>
+
+        </form>
+
+    </header>
+
+    <main id="app" class="container">
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    <span class="rec-dot"></span>
+                    REC / GENERACIÓN X / 1965 - 1980
+                </p>
+
+                <h1>
+                    Revive tu pasado,
+                    <br>
+                    <span>disfruta tu presente.</span>
+                </h1>
+
+                <p class="hero-description">
+                    De lo analógico a lo digital.
+                    Redescubre la música, el cine, la tecnología
+                    y los momentos que marcaron a toda una generación.
+                </p>
+
+                <div class="actions">
+
+                    <a href="#eventos" class="btn primary">
+                        Explorar experiencias →
+                    </a>
+
+                    <a href="trivia.html" class="btn secondary">
+                        🕹️ Jugar Trivia X
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="tape-label">
+                PLAY ▶ SP 00:19:90
+            </div>
+
+        </section>
+
+        <!-- MÓDULOS PRINCIPALES -->
+
+        <section id="modulos" class="home-modules">
+
+            <p class="eyebrow">
+                SIDE A / TU MUNDO
+            </p>
+
+            <h2 class="section-title">
+                ¿Qué quieres revivir hoy?
+            </h2>
+
+            <p class="section-description">
+                Elige una experiencia y vuelve a conectar
+                con tus recuerdos.
+            </p>
+
+            <div class="home-grid">
+
+                <!-- MÚSICA -->
+
+                <a href="#musica"
+                    class="module-card"
+                    data-search="musica rock canciones nirvana soda stereo casetes mixtape">
+
+                    <div class="image-container">
+                        <img src="assets/musica.jpg" alt="Música retro">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">01 / REWIND</p>
+
+                        <h3>Mixtape X</h3>
+
+                        <p>
+                            Redescubre las canciones que marcaron
+                            tu juventud.
+                        </p>
+
+                        <span class="module-link">
+                            Explorar música →
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- CINE -->
+
+                <a href="#cine"
+                    class="module-card"
+                    data-search="cine peliculas series television vhs videoclub">
+
+                    <div class="image-container">
+                        <img src="assets/cine.jpg" alt="Cine retro">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">02 / REWIND</p>
+
+                        <h3>Videoclub digital</h3>
+
+                        <p>
+                            Regresa a las noches de películas
+                            y descubre los clásicos de tu generación.
+                        </p>
+
+                        <span class="module-link">
+                            Explorar películas →
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- EXPERIENCIAS -->
+
+                <a href="#eventos"
+                    class="module-card"
+                    data-search="eventos experiencias conciertos arcade videojuegos actividades">
+
+                    <div class="image-container">
+                        <img src="assets/eventos.jpg" alt="Experiencias retro">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">03 / REWIND</p>
+
+                        <h3>Experiencias retro</h3>
+
+                        <p>
+                            Descubre conciertos, actividades
+                            y experiencias para compartir.
+                        </p>
+
+                        <span class="module-link">
+                            Ver experiencias →
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- RECUERDOS -->
+
+                <a href="#recuerdos"
+                    class="module-card"
+                    data-search="recuerdos familia fotografias historias nostalgia capsula tiempo">
+
+                    <div class="image-container">
+                        <img src="assets/recuerdos.jpg" alt="Recuerdos familiares">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">04 / REWIND</p>
+
+                        <h3>Cápsula del tiempo</h3>
+
+                        <p>
+                            Conserva fotografías, historias
+                            y momentos familiares.
+                        </p>
+
+                        <span class="module-link">
+                            Guardar recuerdos →
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- TRIVIA -->
+
+                <a href="trivia.html"
+                    class="module-card trivia-card"
+                    data-search="trivia preguntas juegos arcade generacion x cultura historia tecnologia">
+
+                    <span class="game-label">
+                        PLAYER 01
+                    </span>
+
+                    <div class="image-container">
+                        <img src="assets/trivia.jpg" alt="Trivia X Arcade">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">05 / REWIND</p>
+
+                        <h3>Trivia X</h3>
+
+                        <p>
+                            Pon a prueba tus conocimientos
+                            sobre los años 80 y 90.
+                        </p>
+
+                        <span class="module-link">
+                            🕹️ Jugar ahora →
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- BENEFICIOS -->
+
+                <a href="#beneficios"
+                    class="module-card"
+                    data-search="beneficios descuentos promociones recompensas cupones">
+
+                    <div class="image-container">
+                        <img src="assets/beneficios.jpg" alt="Beneficios X">
+                    </div>
+
+                    <div class="module-copy">
+
+                        <p class="eyebrow">06 / REWIND</p>
+
+                        <h3>Beneficios X</h3>
+
+                        <p>
+                            Descubre recompensas y promociones
+                            inspiradas en tus recuerdos.
+                        </p>
+
+                        <span class="module-link">
+                            Ver beneficios →
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <p id="search-status" aria-live="polite"></p>
+
+            <div id="no-results" hidden>
+
+                <h3>No encontramos resultados</h3>
+
+                <p>Intenta buscar con otras palabras.</p>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCIA DESTACADA -->
+
+        <section class="featured">
+
+            <img src="assets/cine.jpg" alt="Noche de cine retro">
+
+            <div class="featured-copy">
+
+                <p class="eyebrow">
+                    SIDE B / EXPERIENCIA DESTACADA
+                </p>
+
+                <h2>Noche de cine retro</h2>
+
+                <p>
+                    Recupera la tradición de los viernes de videoclub,
+                    disfruta una película clásica y comparte
+                    una experiencia con tu familia.
+                </p>
+
+                <a href="#eventos" class="btn primary">
+                    Ver experiencia →
+                </a>
+
+                <p class="notice">
+                    Evento de demostración académica.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <a href="index.html" class="logo">
+                    ◀◀ REWIND <span>X</span>
+                </a>
+
+                <p>
+                    Una plataforma diseñada para conectar
+                    a la Generación X con sus recuerdos,
+                    su cultura y nuevas experiencias.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Explorar</h3>
+
+                <div class="footer-links">
+
+                    <a href="index.html">Inicio</a>
+                    <a href="#musica">Mixtape X</a>
+                    <a href="#cine">Videoclub</a>
+                    <a href="#eventos">Experiencias</a>
+                    <a href="trivia.html">Trivia X</a>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>Sobre el proyecto</h3>
+
+                <p>Generación X: 1965 - 1980</p>
+                <p>Marketing experiencial</p>
+                <p>Proyecto académico</p>
+
+                <br>
+
+                <p>Armando Bollás Moreno</p>
+                <p>Eric Vázquez Palacios</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 REWIND X | De lo analógico a lo digital.
+        </div>
+
+    </footer>
+
+    <div id="toast" role="status" hidden></div>
+
+</body>
+</html>

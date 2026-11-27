@@ -1,0 +1,662 @@
+
+/* ==========================================
+   REWIND X - ESTILOS EXCLUSIVOS DE TRIVIA
+========================================== */
+
+.trivia-page {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16, 16, 20, 0.88),
+            rgba(40, 12, 47, 0.78)
+        ),
+        url("../assets/trivia.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: var(--black);
+}
+
+/* CONTENEDOR */
+
+.trivia-container {
+    width: min(92%, 950px);
+    min-height: 75vh;
+    margin: 50px auto;
+}
+
+.screen {
+    display: none;
+}
+
+.active-screen {
+    display: block;
+    animation: screenEnter 0.6s ease;
+}
+
+/* PANELES ARCADE */
+
+.arcade-panel,
+.game-panel {
+    padding: 45px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(25, 25, 33, 0.97),
+        rgba(32, 17, 42, 0.96)
+    );
+
+    border: 2px solid var(--cyan);
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px rgba(66, 227, 239, 0.2),
+        0 0 60px rgba(255, 73, 184, 0.12);
+}
+
+.arcade-panel {
+    text-align: center;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 30px;
+
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--cyan);
+}
+
+.arcade-icon {
+    font-size: 75px;
+    margin: 15px 0;
+
+    filter: drop-shadow(0 0 15px var(--pink));
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* TÍTULO GLITCH */
+
+.glitch {
+    font-family: "Courier New", monospace;
+    font-size: clamp(38px, 8vw, 90px);
+    font-weight: 900;
+    color: var(--yellow);
+    letter-spacing: 3px;
+
+    text-shadow:
+        4px 4px var(--pink),
+        -3px -3px var(--cyan);
+
+    animation: glitch 4s infinite;
+}
+
+.arcade-panel h2 {
+    color: var(--pink);
+    margin: 20px 0;
+    letter-spacing: 2px;
+}
+
+.description {
+    max-width: 600px;
+    margin: 20px auto;
+
+    line-height: 1.8;
+    color: var(--gray);
+    font-size: 18px;
+}
+
+/* BOTÓN DE SONIDO */
+
+.sound-btn {
+    padding: 10px 16px;
+
+    background: transparent;
+    color: var(--cyan);
+
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.sound-btn:hover {
+    background: var(--cyan);
+    color: var(--black);
+}
+
+/* INFORMACIÓN DEL JUEGO */
+
+.game-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    margin: 35px 0;
+}
+
+.game-info div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #41414b;
+    border-radius: 12px;
+}
+
+.game-info span {
+    font-size: 35px;
+}
+
+.game-info strong {
+    font-size: 14px;
+    color: var(--cyan);
+}
+
+/* FORMULARIO DEL JUGADOR */
+
+.player-form {
+    max-width: 550px;
+    margin: auto;
+    text-align: left;
+}
+
+.player-form label {
+    display: block;
+    margin: 20px 0 10px;
+    color: var(--gray);
+    font-weight: bold;
+}
+
+.player-form input[type="text"],
+.player-form select {
+    width: 100%;
+    padding: 16px;
+
+    color: white;
+    background: #101018;
+
+    border: 1px solid #4a4a55;
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.player-form input:focus,
+.player-form select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(66, 227, 239, 0.3);
+}
+
+.player-form select option {
+    background: var(--panel);
+    color: white;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--cyan);
+}
+
+.trivia-container .btn {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.insert-coin {
+    font-family: "Courier New", monospace;
+    font-size: 19px;
+    letter-spacing: 1px;
+
+    animation: pulseNeon 2s infinite;
+}
+
+.high-score {
+    margin-top: 25px;
+
+    color: var(--pink);
+    text-align: center;
+
+    font-family: monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* ENCABEZADO DE LA PARTIDA */
+
+.game-header {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.game-header div {
+    padding: 20px 10px;
+
+    background: #101018;
+    border: 1px solid #41414b;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.game-header small {
+    display: block;
+    color: var(--gray);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.game-header strong {
+    display: block;
+
+    font-family: monospace;
+    font-size: clamp(16px, 3vw, 30px);
+
+    overflow-wrap: anywhere;
+}
+
+#playerDisplay {
+    color: var(--cyan);
+}
+
+#score {
+    color: var(--yellow);
+}
+
+#timer {
+    color: var(--pink);
+}
+
+#timer.urgent {
+    color: var(--red);
+    animation: blink 0.5s infinite;
+}
+
+/* BARRAS DE PROGRESO */
+
+.timer-track,
+.progress-track {
+    width: 100%;
+    height: 10px;
+
+    background: #363640;
+    border-radius: 20px;
+    overflow: hidden;
+
+    margin-bottom: 15px;
+}
+
+#timerBar {
+    height: 100%;
+    width: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--yellow)
+    );
+
+    transition: width 0.2s linear;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+
+    background: var(--cyan);
+
+    transition: width 0.4s ease;
+}
+
+/* PREGUNTAS */
+
+.question-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 30px 0 20px;
+}
+
+#questionNumber {
+    color: var(--gray);
+}
+
+#categoryDisplay {
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+#question {
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+/* RESPUESTAS */
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.answer-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 85px;
+    padding: 18px;
+
+    color: white;
+    background: #252530;
+
+    border: 2px solid #41414b;
+    border-radius: 12px;
+
+    text-align: left;
+    font-size: 17px;
+
+    transition: 0.25s;
+}
+
+.answer-btn:not(:disabled):hover {
+    border-color: var(--cyan);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 18px rgba(66, 227, 239, 0.2);
+}
+
+.answer-letter {
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    background: #101014;
+    color: var(--cyan);
+
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.answer-btn:disabled {
+    cursor: default;
+}
+
+/* RESPUESTA CORRECTA */
+
+.answer-btn.correct {
+    background: rgba(66, 230, 149, 0.15);
+    border-color: var(--green);
+
+    box-shadow: 0 0 18px rgba(66, 230, 149, 0.2);
+}
+
+/* RESPUESTA INCORRECTA */
+
+.answer-btn.wrong {
+    background: rgba(255, 69, 103, 0.15);
+    border-color: var(--red);
+
+    animation: shake 0.35s ease;
+}
+
+.feedback {
+    margin-top: 25px;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.feedback.good {
+    color: var(--green);
+}
+
+.feedback.bad {
+    color: var(--red);
+}
+
+/* PANTALLA DE RESULTADOS */
+
+.trophy {
+    font-size: 85px;
+
+    filter: drop-shadow(0 0 15px var(--yellow));
+
+    animation: float 3s ease-in-out infinite;
+}
+
+#resultPlayer {
+    margin-top: 25px;
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.final-score {
+    font-family: monospace;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: bold;
+
+    color: var(--yellow);
+
+    margin: 25px 0;
+
+    text-shadow: 0 0 20px rgba(248, 229, 72, 0.3);
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    margin: 30px 0;
+}
+
+.result-stats div {
+    padding: 20px 8px;
+
+    background: #101018;
+    border: 1px solid #41414b;
+    border-radius: 12px;
+}
+
+.result-stats strong {
+    font-size: 30px;
+    color: var(--cyan);
+}
+
+.result-stats p {
+    color: var(--gray);
+    margin-top: 10px;
+}
+
+#correctCount {
+    color: var(--green);
+}
+
+#wrongCount {
+    color: var(--red);
+}
+
+#resultMessage {
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* RECOMPENSA */
+
+.reward {
+    padding: 20px;
+    margin: 20px 0;
+
+    border: 2px dashed var(--yellow);
+    border-radius: 12px;
+
+    color: var(--yellow);
+    line-height: 1.8;
+
+    animation: pulseNeon 2s infinite;
+}
+
+/* ==========================================
+   ANIMACIONES DE TRIVIA
+========================================== */
+
+@keyframes screenEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes glitch {
+
+    0%, 90%, 100% {
+        transform: translate(0);
+    }
+
+    92% {
+        transform: translate(-3px, 2px);
+    }
+
+    94% {
+        transform: translate(3px, -2px);
+    }
+
+    96% {
+        transform: translate(-2px, 0);
+    }
+}
+
+@keyframes shake {
+
+    25%, 75% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulseNeon {
+
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(248, 229, 72, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(248, 229, 72, 0.5);
+    }
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+========================================== */
+
+@media (max-width: 650px) {
+
+    .trivia-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .arcade-panel,
+    .game-panel {
+        padding: 22px 16px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .game-info,
+    .result-stats {
+        gap: 6px;
+    }
+
+    .game-info div {
+        padding: 12px 5px;
+    }
+
+    .game-info strong {
+        font-size: 12px;
+    }
+
+    .result-stats strong {
+        font-size: 23px;
+    }
+
+    .result-stats p {
+        font-size: 13px;
+    }
+
+    .arcade-icon {
+        font-size: 55px;
+    }
+
+    .glitch {
+        letter-spacing: 0;
+    }
+
+    .answer-btn {
+        min-height: 65px;
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .trivia-page *,
+    .trivia-page *::before,
+    .trivia-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

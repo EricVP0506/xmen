@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trivia X | REWIND X</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/trivia.css">
+
+    <script src="js/trivia.js" defer></script>
+
+</head>
+
+<body class="trivia-page">
+
+    <div class="scanlines"></div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            ◀◀ REWIND <span>X</span>
+        </a>
+
+        <nav>
+
+            <a href="index.html">Inicio</a>
+            <a href="index.html#musica">Mixtape</a>
+            <a href="index.html#cine">Videoclub</a>
+            <a href="index.html#eventos">Experiencias</a>
+            <a href="index.html#recuerdos">Recuerdos</a>
+            <a href="trivia.html" class="active">Trivia X</a>
+            <a href="index.html#beneficios">Beneficios</a>
+
+        </nav>
+
+        <button
+            id="soundBtn"
+            class="sound-btn"
+            aria-pressed="true"
+        >
+            🔊 Sonido
+        </button>
+
+    </header>
+
+    <main class="trivia-container">
+
+        <!-- PANTALLA 1: BIENVENIDA -->
+
+        <section id="welcome" class="screen active-screen">
+
+            <div class="arcade-panel">
+
+                <div class="status">
+
+                    <span class="rec-dot"></span>
+
+                    REC • 1980 - 1999
+
+                </div>
+
+                <p class="eyebrow">
+                    REWIND X PRESENTA
+                </p>
+
+                <div class="arcade-icon">
+                    🕹️
+                </div>
+
+                <h1 class="glitch">
+                    TRIVIA X
+                </h1>
+
+                <h2>
+                    BACK TO THE 80's &amp; 90's
+                </h2>
+
+                <p class="description">
+                    Viaja al pasado, revive tus recuerdos
+                    y demuestra cuánto sabes sobre
+                    la Generación X.
+                </p>
+
+                <div class="game-info">
+
+                    <div>
+
+                        <span>🕹️</span>
+
+                        <strong>10 preguntas</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>⏱️</span>
+
+                        <strong>20 segundos por pregunta</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>🏆</span>
+
+                        <strong>1,000 puntos</strong>
+
+                    </div>
+
+                </div>
+
+                <!-- CONFIGURACIÓN -->
+
+                <div class="player-form">
+
+                    <label for="playerName">
+                        Nombre del jugador
+                    </label>
+
+                    <input
+                        type="text"
+                        id="playerName"
+                        maxlength="25"
+                        placeholder="Jugador 01"
+                        autocomplete="off"
+                    >
+
+                    <label for="category">
+                        Selecciona una categoría
+                    </label>
+
+                    <select id="category">
+
+                        <option value="Todas">
+                            🎲 Todas las categorías
+                        </option>
+
+                        <option value="Música">
+                            🎧 Música
+                        </option>
+
+                        <option value="Cine">
+                            📼 Cine y televisión
+                        </option>
+
+                        <option value="Tecnología">
+                            💾 Tecnología
+                        </option>
+
+                        <option value="Cultura">
+                            🎸 Cultura e historia
+                        </option>
+
+                    </select>
+
+                    <label class="checkbox-label">
+
+                        <input
+                            type="checkbox"
+                            id="timerEnabled"
+                            checked
+                        >
+
+                        Activar temporizador
+
+                    </label>
+
+                    <button id="startBtn" class="btn primary insert-coin">
+
+                        ▶ INSERT COIN — JUGAR
+
+                    </button>
+
+                    <p class="high-score">
+
+                        HIGH SCORE:
+
+                        <span id="highScore">0000</span>
+
+                    </p>
+
+                    <a href="index.html" class="btn secondary">
+
+                        ◀ Regresar al inicio
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PANTALLA 2: PREGUNTAS -->
+
+        <section id="game" class="screen">
+
+            <div class="game-panel">
+
+                <div class="game-header">
+
+                    <div>
+
+                        <small>PLAYER</small>
+
+                        <strong id="playerDisplay">
+                            Jugador 01
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <small>SCORE</small>
+
+                        <strong id="score">0000</strong>
+
+                    </div>
+
+                    <div>
+
+                        <small>TIME</small>
+
+                        <strong id="timer">20</strong>
+
+                    </div>
+
+                </div>
+
+                <!-- TEMPORIZADOR -->
+
+                <div class="timer-track" id="timerTrack">
+
+                    <div id="timerBar"></div>
+
+                </div>
+
+                <!-- PROGRESO -->
+
+                <div class="progress-track">
+
+                    <div id="progressBar"></div>
+
+                </div>
+
+                <div class="question-info">
+
+                    <span id="questionNumber">
+                        Pregunta 1 de 10
+                    </span>
+
+                    <span id="categoryDisplay">
+                        Música
+                    </span>
+
+                </div>
+
+                <h2 id="question">
+                    Aquí aparecerá la pregunta.
+                </h2>
+
+                <div id="answers" class="answers"></div>
+
+                <div
+                    id="feedback"
+                    class="feedback"
+                    aria-live="polite"
+                ></div>
+
+                <button id="nextBtn" class="btn primary hidden">
+
+                    Siguiente pregunta →
+
+                </button>
+
+                <button id="exitBtn" class="btn secondary">
+
+                    Abandonar partida
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PANTALLA 3: RESULTADOS -->
+
+        <section id="results" class="screen">
+
+            <div class="arcade-panel">
+
+                <div class="trophy">
+                    🏆
+                </div>
+
+                <h1 class="glitch">
+                    GAME OVER
+                </h1>
+
+                <p id="resultPlayer"></p>
+
+                <h2 id="rank">
+                    Leyenda retro
+                </h2>
+
+                <p class="final-score">
+
+                    <span id="finalScore">0</span>
+
+                    PTS
+
+                </p>
+
+                <div class="result-stats">
+
+                    <div>
+
+                        <strong id="correctCount">0</strong>
+
+                        <p>Aciertos</p>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="wrongCount">0</strong>
+
+                        <p>Errores</p>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="percentage">0%</strong>
+
+                        <p>Precisión</p>
+
+                    </div>
+
+                </div>
+
+                <p id="resultMessage"></p>
+
+                <p id="reward" class="reward hidden"></p>
+
+                <button id="restartBtn" class="btn primary">
+
+                    ↻ Volver a jugar
+
+                </button>
+
+                <a
+                    href="index.html#beneficios"
+                    class="btn secondary"
+                >
+
+                    🎟️ Ver beneficios
+
+                </a>
+
+                <a href="index.html" class="btn secondary">
+
+                    ◀ Regresar al inicio
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <div class="copyright">
+
+            <a href="index.html" class="logo">
+                ◀◀ REWIND <span>X</span>
+            </a>
+
+            <p>Generación X • 1965 - 1980</p>
+
+            <p>De lo analógico a lo digital.</p>
+
+            <p>© 2026 REWIND X | Proyecto académico</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
